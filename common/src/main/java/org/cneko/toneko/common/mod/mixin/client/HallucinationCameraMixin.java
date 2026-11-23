@@ -19,6 +19,7 @@ public abstract class HallucinationCameraMixin {
     private void toneko$hallucinationSway(float partialTick, CallbackInfo ci) {
         if (!HallucinationOverlay.active()) return;
         var player = Minecraft.getInstance().player;
+        if (player == null) return;
         double time = player.tickCount + partialTick;
         // Camera-only oscillation keeps the player's server-side aim and movement intact.
         setRotation(yRot() + (float) Math.sin(time * 0.06) * 0.35f,

@@ -243,7 +243,8 @@ public class ToNekoCommand {
 
 
             // 添加屏蔽词
-            ((INeko) neko).addBlockedWord(new INeko.BlockedWord(block,replace, INeko.BlockedWord.BlockMethod.fromString(method)));
+            INeko.BlockedWord.BlockMethod parsedMethod = INeko.BlockedWord.BlockMethod.fromString(method);
+            ((INeko) neko).addBlockedWord(new INeko.BlockedWord(block, replace, parsedMethod != null ? parsedMethod : INeko.BlockedWord.BlockMethod.WORD));
             player.sendSystemMessage(translatable("messages.toneko.block.add"));
             return 1;
         }catch (Exception e){

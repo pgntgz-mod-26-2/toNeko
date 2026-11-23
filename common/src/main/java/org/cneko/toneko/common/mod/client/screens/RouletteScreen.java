@@ -90,7 +90,7 @@ public class RouletteScreen extends Screen implements ClientMusicPlayer.NotePlay
                 cmdAction("item/name_tag.png", "management", "toneko gui"),
                 new Action(tex("item/barrier.png"),
                     Component.translatable("gui.toneko.roulette.option.close"),
-                    () -> Minecraft.getInstance().setScreen(null))))
+                    () -> Minecraft.getInstance().gui.setScreen(null))))
         );
     }
 
@@ -314,5 +314,5 @@ public class RouletteScreen extends Screen implements ClientMusicPlayer.NotePlay
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float pt) {}
-    public static void open() { Minecraft.getInstance().setScreen(new RouletteScreen()); }
+    public static void open() { Minecraft.getInstance().gui.setScreen(new RouletteScreen()); }
 }

@@ -3,17 +3,21 @@ package org.cneko.toneko.common.mod.client.renderers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.item.ItemDisplayContext;
 import org.cneko.toneko.common.mod.client.renderers.layers.NekoArmorLayer;
 import org.cneko.toneko.common.mod.entities.NekoEntity;
 import org.cneko.toneko.common.util.ConfigUtil;
 import com.geckolib.animatable.GeoAnimatable;
 import com.geckolib.cache.model.BakedGeoModel;
+import com.geckolib.cache.model.GeoBone;
 import com.geckolib.constant.dataticket.DataTicket;
 import com.geckolib.model.GeoModel;
 import com.geckolib.renderer.base.BoneSnapshots;
+import com.geckolib.renderer.base.GeoRenderer;
 import com.geckolib.renderer.base.RenderPassInfo;
 import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.layer.builtin.ItemInHandGeoLayer;
@@ -42,15 +46,36 @@ public class NekoRenderer<T extends NekoEntity> extends GeoEntityRenderer<T, org
             DataTicket.create("toneko:neko_entity", NekoEntity.class);
 
     public NekoRenderer(EntityRendererProvider.Context context) {
-        super(context, new NekoModel<>());
-        this.withRenderLayer(new NekoArmorLayer<>(this, context));
-        this.withRenderLayer(new ItemInHandGeoLayer<>(context, this, "RightArm", "LeftArm"));
+        this(context, new NekoModel<>());
     }
 
     public NekoRenderer(EntityRendererProvider.Context context, GeoModel<T> model) {
         super(context, model);
         this.withRenderLayer(new NekoArmorLayer<>(this, context));
-        this.withRenderLayer(new ItemInHandGeoLayer<>(context, this, "RightArm", "LeftArm"));
+        this.withRenderLayer(new NekoItemInHandLayer<>(context, this));
+    }
+
+    /**
+     * 猫娘手持物品渲染层：common/crystal_neko 等模型没有独立的 RightHandItem 骨骼，
+     * 仅提供枢轴位于肩膀（Y=22）的 RightArm/LeftArm，因此需先将物品沿手臂向下平移到手部中心。
+     */
+    private static class NekoItemInHandLayer<T extends NekoEntity>
+            extends ItemInHandGeoLayer<T, Void, TonekoLivingEntityGeoState> {
+        NekoItemInHandLayer(EntityRendererProvider.Context context,
+                            GeoRenderer<T, Void, TonekoLivingEntityGeoState> renderer) {
+            super(context, renderer, "RightArm", "LeftArm");
+        }
+
+        @Override
+        protected void submitItemStackRender(PoseStack poseStack, GeoBone bone, ItemStackRenderState renderState,
+                                             ItemDisplayContext displayContext, TonekoLivingEntityGeoState geoRenderState,
+                                             SubmitNodeCollector submitNodeCollector, int packedLight) {
+            poseStack.pushPose();
+            float xOffset = "RightArm".equals(bone.name()) ? -0.03125F : 0.03125F;
+            poseStack.translate(xOffset, -0.5625F, 0.0F);
+            super.submitItemStackRender(poseStack, bone, renderState, displayContext, geoRenderState, submitNodeCollector, packedLight);
+            poseStack.popPose();
+        }
     }
 
     @Override

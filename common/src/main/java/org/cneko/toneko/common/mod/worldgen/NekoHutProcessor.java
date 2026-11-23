@@ -19,23 +19,21 @@ import org.jetbrains.annotations.Nullable;
 /**
  * 猫娘小屋结构处理器：检测聚合台方块并生成 AdventurerNeko。
  */
-public class NekoHutProcessor extends StructureProcessor {
+public class NekoHutProcessor implements StructureProcessor {
     public static final NekoHutProcessor INSTANCE = new NekoHutProcessor();
     public static final MapCodec<NekoHutProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
-    // 26.1.2：StructureProcessor 为抽象类，注册类型经 getType() 提供
     @Override
-    protected net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType<?> getType() {
-        return ToNekoStructures.NEKO_HUT_PROCESSOR;
+    public MapCodec<? extends StructureProcessor> codec() {
+        return CODEC;
     }
 
-    // 26.1.2：processBlock 为旧版 6 参签名（2 个 BlockPos、2 个 StructureBlockInfo）
     @Override
-    public StructureTemplate.StructureBlockInfo processBlock(net.minecraft.world.level.LevelReader worldView, BlockPos pos, BlockPos blockPos2, StructureTemplate.StructureBlockInfo structureBlockInfo, StructureTemplate.StructureBlockInfo worldInfo, StructurePlaceSettings structurePlaceSettings) {
+    public StructureTemplate.StructureBlockInfo processBlock(LevelReader worldView, BlockPos targetPosition, BlockPos referencePos, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo worldInfo, StructurePlaceSettings settings) {
 
         Block block = worldInfo.state().getBlock();
         if (block == ToNekoBlocks.NEKO_AGGREGATOR && worldView instanceof WorldGenLevel genLevel) {
-            spawnNeko(genLevel, pos);
+            spawnNeko(genLevel, targetPosition);
         }
         return worldInfo;
     }

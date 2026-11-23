@@ -58,7 +58,7 @@ public final class MushroomScreen {
                 .addButton(screen -> Button.builder(Component.translatable("screen.toneko.mushroom_girl.stay"), button ->
                         ClientPlayNetworking.send(new NekoPosePayload(Pose.STANDING, screen.getNeko().getUUID().toString()))))
                 .addButton(screen -> Button.builder(Component.translatable("screen.toneko.mushroom_girl.companion"), button ->
-                        Minecraft.getInstance().setScreen(new InteractionScreen(screen.getTitle(), screen.getNeko(), screen, companionScreen()))));
+                        Minecraft.getInstance().gui.setScreen(new InteractionScreen(screen.getTitle(), screen.getNeko(), screen, companionScreen()))));
     }
 
     private static NekoScreenBuilder companionScreen() {

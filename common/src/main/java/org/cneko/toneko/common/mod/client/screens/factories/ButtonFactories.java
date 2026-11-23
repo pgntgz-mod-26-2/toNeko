@@ -33,23 +33,23 @@ import java.util.Random;
 
 public class ButtonFactories {
     private static final boolean ACTION_BAR = false;
-    public static ButtonFactory BACK_BUTTON = screen -> Button.builder(Component.translatable("gui.back"), button -> Minecraft.getInstance().setScreen(screen.lastScreen));
+    public static ButtonFactory BACK_BUTTON = screen -> Button.builder(Component.translatable("gui.back"), button -> Minecraft.getInstance().gui.setScreen(screen.lastScreen));
     public static ButtonFactory CHAT_BUTTON = screen -> Button.builder(Component.translatable("screen.toneko.neko_entity_interactive.button.chat"),(btn)-> {
         Minecraft mc = Minecraft.getInstance();
         // 单机/局域网主机且 AI 未启用：打开提示屏（可一键跳转 AI 设置）
         if (!ConfigUtil.isAIEnabled() && mc.hasSingleplayerServer()) {
-            Minecraft.getInstance().setScreen(new AiDisabledScreen(mc.screen));
+            Minecraft.getInstance().gui.setScreen(new AiDisabledScreen(mc.gui.screen()));
         } else {
-            Minecraft.getInstance().setScreen(new ChatWithNekoScreen(screen.getNeko()));
+            Minecraft.getInstance().gui.setScreen(new ChatWithNekoScreen(screen.getNeko()));
         }
     });
     public static ButtonFactory GIFT_BUTTON = screen -> Button.builder(Component.translatable("screen.toneko.neko_entity_interactive.button.gift"),(btn)->{
         // 关闭界面进入快捷栏选择模式：滚轮/数字键移动光标，按「送礼确认键」送出（不再固定主手）
-        Minecraft.getInstance().setScreen(null);
+        Minecraft.getInstance().gui.setScreen(null);
         GiftSelectionManager.activate(screen.getNeko().getUUID().toString());
     });
     public static ButtonFactory ACTION_BUTTON = screen -> Button.builder(Component.translatable("screen.toneko.neko_entity_interactive.button.action"),(btn)->{
-        Minecraft.getInstance().setScreen(new InteractionScreen(screen.getTitle(), screen.getNeko(), screen, ScreenBuilders.COMMON_ACTION_SCREEN));
+        Minecraft.getInstance().gui.setScreen(new InteractionScreen(screen.getTitle(), screen.getNeko(), screen, ScreenBuilders.COMMON_ACTION_SCREEN));
     });
     public static ButtonFactory BREED_BUTTON = screen -> {
         int[] warnLevel = {0};
@@ -183,14 +183,14 @@ public class ButtonFactories {
         TickTasks.addClient(messageQueue);
     });
     public static ButtonFactory CRYSTAL_NEKO_LINKS = screen -> Button.builder(Component.translatable("screen.toneko.crystal_neko_interactive.button.links"),(btn)->{
-        Minecraft.getInstance().setScreen(new InteractionScreen(Component.empty(), screen.getNeko(),screen,ScreenBuilders.LINKS_SCREEN));
+        Minecraft.getInstance().gui.setScreen(new InteractionScreen(Component.empty(), screen.getNeko(),screen,ScreenBuilders.LINKS_SCREEN));
     });
     public static ButtonFactory CRYSTAL_NEKO_INTERACTIVE = screen -> Button.builder(Component.translatable("screen.toneko.crystal_neko_interactive.button.interactive"),(btn)->{
         InteractionScreen i = new InteractionScreen(Component.empty(), screen.getNeko(), screen,ScreenBuilders.COMMON_INTERACTION_SCREEN);
-        Minecraft.getInstance().setScreen(i);
+        Minecraft.getInstance().gui.setScreen(i);
     });
     public static ButtonFactory CRYSTAL_NEKO_MORE_BUTTON = screen -> Button.builder(Component.translatable("screen.toneko.crystal_neko_interactive.button.more"),(btn)->{
-        Minecraft.getInstance().setScreen(new InteractionScreen(Component.empty(), screen.getNeko(),screen,ScreenBuilders.CRYSTAL_NEKO_MORE_INTERACTION_SCREEN));
+        Minecraft.getInstance().gui.setScreen(new InteractionScreen(Component.empty(), screen.getNeko(),screen,ScreenBuilders.CRYSTAL_NEKO_MORE_INTERACTION_SCREEN));
     });
     public static ButtonFactory CRYSTAL_NEKO_BREED_BUTTON = screen -> Button.builder(Component.translatable("screen.toneko.neko_entity_interactive.button.breed"),(btn)->{
         Player player = Minecraft.getInstance().player;

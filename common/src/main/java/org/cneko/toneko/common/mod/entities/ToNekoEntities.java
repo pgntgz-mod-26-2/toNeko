@@ -106,7 +106,7 @@ public class ToNekoEntities {
         return
                 ()-> EntityType.Builder.of(AdventurerNeko::new, MobCategory.CREATURE)
                         .sized(0.5f,1.7f).eyeHeight(1.6f).clientTrackingRange(8)
-                        .build(key("adventure_neko"));
+                        .build(key("adventurer_neko"));
     }
     @ApiStatus.Internal
     public static Supplier<EntityType<GhostNekoEntity>> getGhostNeko(){

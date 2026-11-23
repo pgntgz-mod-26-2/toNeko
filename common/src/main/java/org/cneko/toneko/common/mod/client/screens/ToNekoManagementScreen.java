@@ -516,7 +516,7 @@ public class ToNekoManagementScreen extends Screen {
     @Override
     public void onClose() {
         if (previousScreen != null) {
-            Minecraft.getInstance().setScreen(previousScreen);
+            Minecraft.getInstance().gui.setScreen(previousScreen);
         } else {
             super.onClose();
         }

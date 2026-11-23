@@ -60,7 +60,7 @@ public class ConfigScreen extends Screen {
 
         // 列表上方的"客户端配置"入口（客户端本地配置：AI 回复显示方式等）
         addRenderableWidget(Button.builder(Component.translatable("screen.toneko.client_config.open"), btn ->
-                        Minecraft.getInstance().setScreen(new ClientConfigScreen(this)))
+                        Minecraft.getInstance().gui.setScreen(new ClientConfigScreen(this)))
                 .bounds(this.width / 2 - 100, listY - 30, 200, 20)
                 .build());
 
@@ -152,7 +152,7 @@ public class ConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(lastScreen);
+        Minecraft.getInstance().gui.setScreen(lastScreen);
     }
 
     // ================== 数据结构 ==================
@@ -384,7 +384,7 @@ public class ConfigScreen extends Screen {
         public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean active) {
             // AI group opens the dedicated AI config screen (children are handled there)
             if ("ai".equals(node.name)) {
-                Minecraft.getInstance().setScreen(new AIConfigScreen(Minecraft.getInstance().screen));
+                Minecraft.getInstance().gui.setScreen(new AIConfigScreen(Minecraft.getInstance().gui.screen()));
                 Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
                 return true;
             }
@@ -473,7 +473,7 @@ public class ConfigScreen extends Screen {
             double mouseX = event.x(), mouseY = event.y();
             int button = event.button();
             if (url != null && isMouseOverLabel(mouseX, mouseY)) {
-                ConfirmLinkScreen.confirmLinkNow(Minecraft.getInstance().screen, url);
+                ConfirmLinkScreen.confirmLinkNow(Minecraft.getInstance().gui.screen(), url);
                 return true;
             }
 

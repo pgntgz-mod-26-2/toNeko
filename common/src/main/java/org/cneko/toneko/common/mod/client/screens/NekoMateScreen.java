@@ -28,7 +28,7 @@ public class NekoMateScreen extends Screen implements INekoScreen {
     }
 
     public static void open(NekoEntity neko, List<INeko> entities, Screen lastScreen) {
-        Minecraft.getInstance().setScreen(new NekoMateScreen(neko, entities, lastScreen));
+        Minecraft.getInstance().gui.setScreen(new NekoMateScreen(neko, entities, lastScreen));
     }
 
     @Override
@@ -66,7 +66,7 @@ public class NekoMateScreen extends Screen implements INekoScreen {
         int doneButtonX = this.width / 2 - buttonWidth;
         int doneButtonY = y + buttonSpacing*4; // 放置在所有quirk按钮下方
         addRenderableWidget(Button.builder(translatable("gui.back"), (btn) -> {
-            Minecraft.getInstance().setScreen(null);
+            Minecraft.getInstance().gui.setScreen(null);
         }).bounds(doneButtonX, doneButtonY, buttonWidth, buttonHeight)
                 .size(buttonWidth*2, buttonHeight).build());
     }
@@ -91,6 +91,6 @@ public class NekoMateScreen extends Screen implements INekoScreen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(lastScreen);
+        Minecraft.getInstance().gui.setScreen(lastScreen);
     }
 }

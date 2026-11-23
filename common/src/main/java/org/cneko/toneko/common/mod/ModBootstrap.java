@@ -15,6 +15,7 @@ import org.cneko.toneko.common.mod.api.FishingLevelFactor;
 import org.cneko.toneko.common.mod.api.HomesteadLevelFactor;
 import org.cneko.toneko.common.mod.api.InteractionLevelFactor;
 import org.cneko.toneko.common.mod.api.NekoLevelRegistry;
+import org.cneko.toneko.common.mod.api.ToNekoAttachments;
 import org.cneko.toneko.common.mod.genetics.ToNekoAlleles;
 import org.cneko.toneko.common.mod.genetics.ToNekoLocus;
 import org.cneko.toneko.common.mod.quirks.ToNekoQuirks;
@@ -26,6 +27,7 @@ import static org.cneko.toneko.common.mod.util.ResourceLocationUtil.toNekoLoc;
 public class ModBootstrap {
     public static void bootstrap() {
         SchedulerPoolProvider.INSTANCE = new FabricSchedulerPoolImpl();
+        ToNekoAttachments.init();
         ArgumentTypeRegistry.registerArgumentType(
                 toNekoLoc("neko"),
                 NekoArgument.class, SingletonArgumentInfo.contextFree(NekoArgument::neko));

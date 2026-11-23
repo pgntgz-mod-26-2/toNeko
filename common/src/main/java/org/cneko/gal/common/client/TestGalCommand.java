@@ -56,7 +56,7 @@ public class TestGalCommand {
                                     .executes(ctx -> {
                                         var task = new TickTaskQueue();
                                         task.addTask(1,  ()->{
-                                            Minecraft.getInstance().setScreen(new DialogueScreen(
+                                            Minecraft.getInstance().gui.setScreen(new DialogueScreen(
                                                     new GalParser(Path.of(StringArgumentType.getString(ctx, "path")))
                                             ));
                                         });

@@ -120,7 +120,7 @@ public class CommonPlayerInteractionEvent {
         // 【修改点】：创建一个统一的 XP 处理器，在这里判断是否有主人
         Consumer<Quirk> xpHandler = q -> {
             if (targetNeko.hasOwner(sp.getUUID())) {
-                ((INeko) sp).setXpWithOwner(sp.getUUID(), q.getInteractionValue() + ((INeko) sp).getXpWithOwner(sp.getUUID()));
+                targetNeko.setXpWithOwner(sp.getUUID(), q.getInteractionValue() + targetNeko.getXpWithOwner(sp.getUUID()));
             }
         };
 

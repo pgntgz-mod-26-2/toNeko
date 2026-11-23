@@ -32,7 +32,7 @@ public class AiDisabledScreen extends Screen {
         // 打开 AI 设置：直达 AI 配置页（第一行就是 ai.enable 开关，apply 后生效）
         this.addRenderableWidget(Button.builder(
                         Component.translatable("screen.toneko.ai_disabled.open_config"),
-                        btn -> Minecraft.getInstance().setScreen(new AIConfigScreen(this)))
+                        btn -> Minecraft.getInstance().gui.setScreen(new AIConfigScreen(this)))
                 .bounds(centerX - buttonWidth / 2, messageTop + 60, buttonWidth, buttonHeight)
                 .build());
         // 返回
@@ -58,7 +58,7 @@ public class AiDisabledScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(lastScreen);
+        Minecraft.getInstance().gui.setScreen(lastScreen);
     }
 
     // 打开时不暂停游戏

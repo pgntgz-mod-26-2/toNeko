@@ -29,7 +29,7 @@ public class MateConfirmScreen extends Screen {
         // 忽略交配过程按钮
         int ignoreButtonY = this.height / 2 - 40; // 上方按钮
         this.addRenderableWidget(new Button.Builder(Component.literal("忽略交配过程"), button -> {
-            this.minecraft.setScreen(null);
+            this.minecraft.gui.setScreen(null);
             ClientPlayNetworking.send(new NekoMatePayload(neko.getUUID().toString(), entity.getEntity().getUUID().toString()));
         }).bounds(buttonX, ignoreButtonY, buttonWidth, buttonHeight).build());
 

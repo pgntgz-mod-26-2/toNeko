@@ -37,6 +37,7 @@ public class ClientTickEvent {
     }
 
     public static void processKeyInput(Minecraft client) {
+        if (client.player == null || client.level == null) return;
         // 扑跃：潜行 + 疾跑蓄力、释放（纯客户端状态，服务端只收释放包）
         PounceClientHandler.tick(client);
         while (ToNekoKeyBindings.LIE_KEY.consumeClick()) {
@@ -207,14 +208,14 @@ public class ClientTickEvent {
         // Try to find a neko the player is looking at
         LivingEntity lookedAt = EntityUtil.findLookedAtEntity(client.player, client.level, 16.0);
         if (lookedAt instanceof NekoEntity neko) {
-            Minecraft.getInstance().setScreen(new ChatWithNekoScreen(neko));
+            Minecraft.getInstance().gui.setScreen(new ChatWithNekoScreen(neko));
             return;
         }
 
         // Fallback: find the nearest neko in range
         NekoEntity nearest = EntityUtil.findNearestNekoEntity(client.player, client.level, 12.0f);
         if (nearest != null) {
-            Minecraft.getInstance().setScreen(new ChatWithNekoScreen(nearest));
+            Minecraft.getInstance().gui.setScreen(new ChatWithNekoScreen(nearest));
         } else {
             if (client.player != null) {
                 client.player.sendOverlayMessage(Component.translatable("messages.toneko.chat.no_neko_nearby"));

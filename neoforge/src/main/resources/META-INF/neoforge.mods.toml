@@ -14,19 +14,19 @@ Contributors:MrHua269/Lora4967,pil0lo,QWERTY770,yichifauzi,HappyRespawnanchor,ho
 description = '''
 可爱即是正义!
 '''
-logoFile = "assets/toneko/icon.png"
+iconFile = "assets/toneko/icon.png"
 
 [[dependencies.toneko]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.2,)"
+versionRange = "[26.2,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.toneko]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.1.2,26.2)"
+versionRange = "[26.2,26.3)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -82,3 +82,6 @@ side = "BOTH"
 
 [[mixins]]
 config = "toneko.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"

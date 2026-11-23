@@ -1,7 +1,7 @@
 package org.cneko.toneko.neoforge;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -54,7 +54,7 @@ public final class ToNekoNeoForge {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, MODID);
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
-    public static final DeferredRegister<CriterionTrigger<?>> CRITERION_TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, "minecraft");
+    public static final DeferredRegister<CriterionTrigger<?>> CRITERION_TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, MODID);
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, MODID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
@@ -122,12 +122,15 @@ public final class ToNekoNeoForge {
                     event -> event.enqueueWork(NekoArmorCurios::init));
         }
 
-        // 26.1.2：主动绑定模组物品的默认组件（配方解析需要，见 ComponentBinding 注释）
-        bus.addListener(FMLCommonSetupEvent.class,
-                event -> event.enqueueWork(org.cneko.toneko.common.mod.util.ComponentBinding::bindAll));
+        // 在通用初始化阶段绑定静态引用并注册炼药锅交互（避免在模组构造期访问尚未就绪的静态字段）
+        bus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
+            ToNekoItems.reg();
+            ToNekoBlockEntities.reg();
+            org.cneko.toneko.common.mod.abilities.CauldronScentHandler.registerCauldronInteractions();
+        }));
 
-        // 26.1.2：服务器启动完成后重载资源，使配方管理器在组件绑定完成后重新解析
-        bus.addListener(net.neoforged.neoforge.event.server.ServerStartedEvent.class,
+        // 26.2：服务器启动完成后重载资源，使配方管理器在组件绑定完成后重新解析
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.server.ServerStartedEvent.class,
                 event -> org.cneko.toneko.common.mod.util.ComponentBinding.reloadRecipesAfterStart(event.getServer()));
 
         // 注册权限

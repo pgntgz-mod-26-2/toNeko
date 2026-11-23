@@ -134,7 +134,7 @@ public class InteractionScreen extends Screen implements INekoScreen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(lastScreen);
+        Minecraft.getInstance().gui.setScreen(lastScreen);
     }
 
     private int redFlashTimer = 0;

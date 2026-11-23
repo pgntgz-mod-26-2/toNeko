@@ -107,6 +107,7 @@ public class ToNeko implements ModInitializer {
             org.cneko.toneko.common.mod.util.ComponentBinding.reloadRecipesAfterStart(server);
             // 启动监Event
             ToNekoEvents.init();
+            org.cneko.toneko.common.mod.abilities.CauldronScentHandler.registerCauldronInteractions();
             ToNekoNetworkEvents.init();
             // 注册权限
             PermissionUtil.init();

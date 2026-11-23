@@ -49,8 +49,10 @@ public class GeneticsScreen extends Screen {
         this.canEdit = canEdit;
 
         // 获取实体和核型
-        this.targetEntity = (LivingEntity) net.minecraft.client.Minecraft.getInstance().level.getEntity(entityId);
-        this.karyotype = GeneticsRegistry.getKaryotype(targetEntity);
+        var level = net.minecraft.client.Minecraft.getInstance().level;
+        var entity = level != null ? level.getEntity(entityId) : null;
+        this.targetEntity = entity instanceof LivingEntity le ? le : null;
+        this.karyotype = this.targetEntity != null ? GeneticsRegistry.getKaryotype(this.targetEntity) : null;
 
         // 初始化染色体列表
         if (karyotype != null) {
@@ -92,7 +94,7 @@ public class GeneticsScreen extends Screen {
         if (canEdit) {
             saveBtn = this.addRenderableWidget(Button.builder(Component.translatable("gui.toneko.genetics_viewer.save"), btn -> {
                 ClientPlayNetworking.send(new GenomeDataPayload(entityId, genomeNbt, true));
-                this.minecraft.setScreen(null);
+                this.minecraft.gui.setScreen(null);
             }).bounds(this.width - 110, this.height - 30, 100, 20).build());
         }
 
@@ -148,7 +150,7 @@ public class GeneticsScreen extends Screen {
         if (mouseY < listTop || mouseY > listBottom) return super.mouseClicked(event, active);
 
         // --- 处理左侧点击 (选择基因座) ---
-        if (mouseX < centerX) {
+        if (mouseX < centerX && !chromosomes.isEmpty()) {
             String chrIdStr = chromosomes.get(currentChrIndex);
             CompoundTag pairTag = genomeNbt.getCompoundOrEmpty(chrIdStr);
             CompoundTag strandA = pairTag.getCompoundOrEmpty("A");

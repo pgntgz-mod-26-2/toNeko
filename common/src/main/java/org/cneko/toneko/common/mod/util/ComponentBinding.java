@@ -27,27 +27,32 @@ public final class ComponentBinding {
     }
 
     public static void bindAll() {
+        bindAll(RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
+    }
+
+    public static void bindAll(net.minecraft.core.HolderLookup.Provider access) {
         try {
-            var access = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
             var pending = BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(access);
             for (var pc : pending) {
                 pc.apply();
             }
             boolean bellBound = checkBound("toneko:neko_bell");
             boolean catnipBound = checkBound("toneko:catnip");
-            LOGGER.info("Early-bound item components ({} groups). bound check: neko_bell={} catnip={}",
+            LOGGER.info("Bound item components ({} groups). bound check: neko_bell={} catnip={}",
                     pending.size(), bellBound, catnipBound);
         } catch (Throwable t) {
-            LOGGER.warn("Failed to early-bind item components", t);
+            LOGGER.warn("Failed to bind item components", t);
         }
     }
 
     /**
-     * 服务器启动完成后触发一次资源重载（等同 /reload）。
-     * 世界加载时的配方解析发生在组件绑定完成之前，会被 "does not have components yet"
-     * 拒载且无人重试；此时组件已绑定，重载即可让 RecipeManager 重新解析并收下配方。
+     * 服务器启动完成后检查组件是否已绑定；若仍未绑定则补绑定并重载一次资源，使配方管理器重新解析。
      */
     public static void reloadRecipesAfterStart(net.minecraft.server.MinecraftServer server) {
+        if (checkBound("toneko:neko_bell") && checkBound("toneko:catnip")) {
+            return;
+        }
+        bindAll(server.registryAccess());
         try {
             server.reloadResources(server.getWorldData().getDataConfiguration().dataPacks().getEnabled());
             LOGGER.info("Triggered one-shot resource reload so recipes parse with bound components");

@@ -474,17 +474,13 @@ public abstract class NekoEntity extends AgeableMob implements GeoEntity, INeko,
             }
             // 增长动力
             this.addGatheringPower(10);
+            // 达成进度
+            ToNekoCriteria.GIFT_NEKO.trigger(sp);
             if (this.equipArmors(stack)){
-                // 装备成功也要从玩家手上扣掉一个：equipArmors 复制的是 stack.copy().split(1)，
-                // 不扣就会复制物品（#123）
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
-                return true;
-            }
-            // 达成进度
-            ToNekoCriteria.GIFT_NEKO.trigger(sp);
-            if (this.getInventory().canAdd()) {
+            } else if (this.getInventory().canAdd()) {
                 ItemStack s = stack.copy();
                 s.setCount(1);
                 this.addItem(s);
@@ -603,7 +599,12 @@ public abstract class NekoEntity extends AgeableMob implements GeoEntity, INeko,
 
         // 获取防具类型对应的槽位
         EquipmentSlot slot = null;
-        if (stack.is(Items.LEATHER_HELMET) || stack.is(Items.CHAINMAIL_HELMET) ||
+        var equippable = stack.get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+        if (equippable != null && equippable.slot().isArmor()) {
+            slot = equippable.slot();
+        } else if (stack.getItem() instanceof LegwearItem) {
+            slot = EquipmentSlot.LEGS;
+        } else if (stack.is(Items.LEATHER_HELMET) || stack.is(Items.CHAINMAIL_HELMET) ||
                 stack.is(Items.IRON_HELMET) || stack.is(Items.GOLDEN_HELMET) ||
                 stack.is(Items.DIAMOND_HELMET) || stack.is(Items.NETHERITE_HELMET)) {
             slot = EquipmentSlot.HEAD;
@@ -1184,12 +1185,14 @@ public abstract class NekoEntity extends AgeableMob implements GeoEntity, INeko,
     @Override
     public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
         // shift+右键：贴脸（≤3 格）时是拥抱（hug 交互），否则打开互动菜单（按距离分流，互不冲突）
-        if (hand.equals(InteractionHand.MAIN_HAND) && player.isShiftKeyDown() && player instanceof ServerPlayer sp){
-            if (player.distanceToSqr(this) <= HUG_RANGE_SQ) {
-                playHugEffect();
-                return InteractionResult.SUCCESS;
+        if (hand.equals(InteractionHand.MAIN_HAND) && player.isShiftKeyDown()){
+            if (player instanceof ServerPlayer sp) {
+                if (player.distanceToSqr(this) <= HUG_RANGE_SQ) {
+                    playHugEffect();
+                    return InteractionResult.SUCCESS;
+                }
+                openInteractiveMenu(sp);
             }
-            openInteractiveMenu(sp);
             return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);

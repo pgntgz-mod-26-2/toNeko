@@ -33,12 +33,12 @@ public class GhostNekoEntity extends NekoEntity{
         this.moveControl = new FlyingMoveControl(this,  20, true);
     }
 
-        @Override
+    @Override
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
         super.addAdditionalSaveData(out);
         CompoundTag data = new CompoundTag();
         this.writeExtraData(data);
-        org.cneko.toneko.common.mod.util.NbtBridge.store(data, out);
+        org.cneko.toneko.common.mod.util.NbtBridge.store("GhostNekoData", data, out);
     }
 
     private void writeExtraData(@NotNull CompoundTag compound) {        if (pastTypeName != null) {
@@ -46,10 +46,12 @@ public class GhostNekoEntity extends NekoEntity{
         }
     }
 
-        @Override
+    @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
         super.readAdditionalSaveData(in);
-        this.readExtraData(org.cneko.toneko.common.mod.util.NbtBridge.read(in));
+        CompoundTag data = org.cneko.toneko.common.mod.util.NbtBridge.read("GhostNekoData", in);
+        if (data.isEmpty()) data = org.cneko.toneko.common.mod.util.NbtBridge.read(in);
+        this.readExtraData(data);
     }
 
     private void readExtraData(@NotNull CompoundTag compound) {        if (compound.contains(PAST_TYPE_NAME_TAG)) {

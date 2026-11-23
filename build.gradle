@@ -126,7 +126,7 @@ subprojects {
             it.options.compilerArgumentProviders.add(new org.gradle.process.CommandLineArgumentProvider() {
                 @Override
                 List<String> asArguments() {
-                    return ['-proc:full', '-processor', 'lombok.launch.AnnotationProcessorHider$AnnotationProcessor']
+                    return ['-proc:full', '-processor', 'lombok.launch.AnnotationProcessorHider$AnnotationProcessor', '-Xmaxerrs', '1000']
                 }
             })
         }

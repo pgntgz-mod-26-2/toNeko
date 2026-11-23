@@ -39,12 +39,20 @@ public final class NbtBridge {
     private NbtBridge() {}
 
     public static void store(CompoundTag data, ValueOutput out) {
+        store(DATA_KEY, data, out);
+    }
+
+    public static void store(String key, CompoundTag data, ValueOutput out) {
         if (data == null || data.isEmpty()) return;
-        out.store(DATA_KEY, CompoundTag.CODEC, data);
+        out.store(key, CompoundTag.CODEC, data);
     }
 
     /** 从 ValueInput 读回自有 NBT 数据块；无数据时返回空标签。 */
     public static CompoundTag read(ValueInput in) {
-        return in.read(DATA_KEY, CompoundTag.CODEC).orElseGet(CompoundTag::new);
+        return read(DATA_KEY, in);
+    }
+
+    public static CompoundTag read(String key, ValueInput in) {
+        return in.read(key, CompoundTag.CODEC).orElseGet(CompoundTag::new);
     }
 }

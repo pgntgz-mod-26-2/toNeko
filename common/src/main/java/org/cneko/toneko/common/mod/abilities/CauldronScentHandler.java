@@ -110,13 +110,24 @@ public class CauldronScentHandler {
         }
     }
 
+    /**
+     * 直接从 {@link CauldronInteraction.Dispatcher} 的物品映射读取已有交互，
+     * 避免在模组加载期构造 {@link ItemStack} 触发 {@code Components not bound yet}。
+     */
+    private static CauldronInteraction getRegisteredInteraction(CauldronInteraction.Dispatcher dispatcher,
+                                                              net.minecraft.world.item.Item item) {
+        return ((org.cneko.toneko.common.mod.mixin.CauldronDispatcherAccessor) dispatcher)
+                .toneko$getItems()
+                .getOrDefault(item, CauldronInteraction.DEFAULT);
+    }
+
     /** 注册炼药锅交互：空桶/玻璃瓶/火药/龙息/糖 舀出变质水；普通水桶重新装满时清掉旧水质。 */
     public static void registerCauldronInteractions() {
         if (cauldronInteractionsRegistered) return;
         cauldronInteractionsRegistered = true;
 
         // 空桶从水缸舀水：有变质记录时给变质水桶，否则走原版
-        CauldronInteraction vanillaScoop = CauldronInteractions.WATER.get(new ItemStack(Items.BUCKET));
+        CauldronInteraction vanillaScoop = getRegisteredInteraction(CauldronInteractions.WATER, Items.BUCKET);
         if (vanillaScoop != null) {
             CauldronInteractions.WATER.put(Items.BUCKET, (state, level, pos, player, hand, stack) -> {
                 if (level.isClientSide()) {
@@ -141,7 +152,7 @@ public class CauldronScentHandler {
         }
 
         // 玻璃瓶：舀出可饮用的变质水瓶
-        CauldronInteraction vanillaBottle = CauldronInteractions.WATER.get(new ItemStack(Items.GLASS_BOTTLE));
+        CauldronInteraction vanillaBottle = getRegisteredInteraction(CauldronInteractions.WATER, Items.GLASS_BOTTLE);
         if (vanillaBottle != null) {
             CauldronInteractions.WATER.put(Items.GLASS_BOTTLE, (state, level, pos, player, hand, stack) -> {
                 if (level.isClientSide()) {
@@ -168,7 +179,7 @@ public class CauldronScentHandler {
         registerMix(Items.SUGAR, ToNekoItems.SCENT_PERFUME);
 
         // 普通水桶倒入空缸：清掉残留的旧水质记录
-        CauldronInteraction vanillaFillWater = CauldronInteractions.EMPTY.get(new ItemStack(Items.WATER_BUCKET));
+        CauldronInteraction vanillaFillWater = getRegisteredInteraction(CauldronInteractions.EMPTY, Items.WATER_BUCKET);
         if (vanillaFillWater != null) {
             CauldronInteractions.EMPTY.put(Items.WATER_BUCKET, (state, level, pos, player, hand, stack) -> {
                 InteractionResult result = vanillaFillWater.interact(state, level, pos, player, hand, stack);
@@ -182,7 +193,7 @@ public class CauldronScentHandler {
 
     /** 消耗品（火药/龙息/糖）→ 对应形态的变质水；无变质水时回退原版行为。 */
     private static void registerMix(net.minecraft.world.item.Item item, net.minecraft.world.level.ItemLike output) {
-        CauldronInteraction vanilla = CauldronInteractions.WATER.get(new ItemStack(item));
+        CauldronInteraction vanilla = getRegisteredInteraction(CauldronInteractions.WATER, item);
         if (vanilla == null) return;
         CauldronInteractions.WATER.put(item, (state, level, pos, player, hand, stack) -> {
             if (level.isClientSide()) {

@@ -2,7 +2,7 @@ package org.cneko.toneko.common.mod.items;
 import org.cneko.toneko.common.mod.util.NekoIds;
 import net.minecraft.world.item.Item;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;

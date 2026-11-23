@@ -31,7 +31,7 @@ public class ToNekoHubScreen extends Screen {
     }
 
     public static void open() {
-        Minecraft.getInstance().setScreen(new ToNekoHubScreen());
+        Minecraft.getInstance().gui.setScreen(new ToNekoHubScreen());
     }
 
     @Override

@@ -263,7 +263,7 @@ public class AIConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        if (minecraft != null) Minecraft.getInstance().setScreen(lastScreen);
+        if (minecraft != null) Minecraft.getInstance().gui.setScreen(lastScreen);
     }
 
     @Override

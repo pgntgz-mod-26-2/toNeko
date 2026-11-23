@@ -61,7 +61,7 @@ public class ContractItem extends Item {
                     player.sendSystemMessage(Component.translatable("item.toneko.contract.not_enough_xp"));
                     return InteractionResult.FAIL;
                 }else {
-                    neko.addOwner(player.getUUID(), new INeko.Owner(List.of(),0));
+                    neko.addOwner(player.getUUID(), new INeko.Owner(new java.util.ArrayList<>(), 0));
                     player.giveExperienceLevels(-30);
                     if (((INeko) player).isNeko()){
                         org.cneko.toneko.common.mod.api.NekoLevelRegistry.interaction().addRaw((INeko) player, 10.0);

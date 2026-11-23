@@ -83,8 +83,8 @@ public final class NekoBubbleRenderer {
      */
     public static void render(GuiGraphicsExtractor g, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
-        if (mc.screen instanceof ChatWithNekoScreen) return;
+        if (mc.gui.hud.isHidden()) return;
+        if (mc.gui.screen() instanceof ChatWithNekoScreen) return;
         if (mc.level == null) {
             BUBBLES.clear();
             lastLevel = null;
@@ -136,7 +136,7 @@ public final class NekoBubbleRenderer {
      * @return [屏幕x, 屏幕y]，目标在相机后方或远在屏外时返回 null
      */
     private static int[] project(Minecraft mc, Entity entity, float partialTick) {
-        Camera camera = mc.gameRenderer.getMainCamera();
+        Camera camera = mc.gameRenderer.mainCamera();
         // 头顶上方一点（气泡锚点）
         Vec3 pos = entity.getPosition(partialTick)
                 .add(0, entity.getBbHeight() + 0.55, 0);

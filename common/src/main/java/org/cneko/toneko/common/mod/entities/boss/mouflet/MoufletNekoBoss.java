@@ -225,10 +225,12 @@ public class MoufletNekoBoss extends NekoEntity implements NekoBoss, PlayerRidea
         return 0;
     }
 
-        @Override
+    @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
         super.readAdditionalSaveData(in);
-        this.readExtraData(org.cneko.toneko.common.mod.util.NbtBridge.read(in));
+        CompoundTag data = org.cneko.toneko.common.mod.util.NbtBridge.read("MoufletData", in);
+        if (data.isEmpty()) data = org.cneko.toneko.common.mod.util.NbtBridge.read(in);
+        this.readExtraData(data);
     }
 
     private void readExtraData(@NotNull CompoundTag compound) {        if (compound.contains("PetMode")) {
@@ -245,12 +247,12 @@ public class MoufletNekoBoss extends NekoEntity implements NekoBoss, PlayerRidea
             this.entityData.set(AFFECTION_ID, compound.getIntOr("Affection", 0));
         }
     }
-        @Override
+    @Override
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
         super.addAdditionalSaveData(out);
         CompoundTag data = new CompoundTag();
         this.writeExtraData(data);
-        org.cneko.toneko.common.mod.util.NbtBridge.store(data, out);
+        org.cneko.toneko.common.mod.util.NbtBridge.store("MoufletData", data, out);
     }
 
     private void writeExtraData(@NotNull CompoundTag compound) {        compound.putBoolean("PetMode", this.isPetMode());
@@ -841,7 +843,10 @@ public class MoufletNekoBoss extends NekoEntity implements NekoBoss, PlayerRidea
 
     @Override
     public boolean canBeTamed(Player player, ItemStack contractItem) {
-        // 只有血量低于40且玩家持有猫薄荷>=5才可收服
+        if (this.isPetMode() || this.hasOwner(player.getUUID())) {
+            return false;
+        }
+        // 只有血量低于40、玩家持有猫薄荷>=5且经验>=30级才可收服
         boolean lowHealth = this.getHealth() < 40.0f;
         int catnipCount = 0;
         for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
@@ -853,6 +858,10 @@ public class MoufletNekoBoss extends NekoEntity implements NekoBoss, PlayerRidea
         if (lowHealth && catnipCount < 5) {
             player.sendSystemMessage(Component.translatable(
                     "boss.toneko.mouflet.tame_hint_catnip", catnipCount, 5));
+        }
+        if (lowHealth && catnipCount >= 5 && !player.isCreative() && player.experienceLevel < 30) {
+            player.sendSystemMessage(Component.translatable("item.toneko.contract.not_enough_xp"));
+            return false;
         }
         return lowHealth && catnipCount >= 5;
     }
@@ -880,8 +889,10 @@ public class MoufletNekoBoss extends NekoEntity implements NekoBoss, PlayerRidea
         org.cneko.toneko.common.mod.api.NekoLevelRegistry.base().setRaw(this, 0);
 
         // 添加玩家为主人
-        this.addOwner(player.getUUID(), new INeko.Owner(java.util.List.of(), 0));
-        player.giveExperienceLevels(-30); // 按照契约消耗经验
+        this.addOwner(player.getUUID(), new INeko.Owner(new java.util.ArrayList<>(), 0));
+        if (!player.isCreative()) {
+            player.giveExperienceLevels(-30); // 按照契约消耗经验
+        }
 
         // 发送收服成功消息
         player.sendSystemMessage(randomTranslatabledComponent("boss.toneko.mouflet.tamed",10, Objects.requireNonNull(this.getCustomName()).getString()));

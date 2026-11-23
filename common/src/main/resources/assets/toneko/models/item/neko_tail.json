@@ -2,7 +2,8 @@
   "credit": "CrystalNeko",
   "texture_size": [64, 64],
   "textures": {
-    "0": "toneko:item/neko_tail"
+    "0": "toneko:item/neko_tail",
+    "particle": "toneko:item/neko_tail"
   },
   "elements": [
     {

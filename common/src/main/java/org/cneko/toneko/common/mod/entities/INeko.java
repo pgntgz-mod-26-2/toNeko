@@ -131,7 +131,7 @@ public interface INeko {
     }
     default void addOwnerIfNotExist(UUID uuid){
         if (!this.hasOwner(uuid)){
-            this.addOwner(uuid, new Owner(List.of(), 0));
+            this.addOwner(uuid, new Owner(new ArrayList<>(), 0));
         }
     }
     default void removeOwner(UUID uuid){
@@ -264,8 +264,7 @@ public interface INeko {
                 if (ownerInfo.contains("Aliases")) {
                     aliases = ownerInfo.getListOrEmpty("Aliases").stream()
                             .map(tag -> tag.asString().orElse(""))
-                            
-                            .toList();
+                            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
                 }else {
                     aliases = new ArrayList<>();
                 }

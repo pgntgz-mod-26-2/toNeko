@@ -80,7 +80,7 @@ public final class PounceClientHandler {
         }
 
         // 打开界面时不能蓄力（避免在背包里误触）
-        if (client.screen != null) {
+        if (client.gui.screen() != null) {
             cancelCharge();
             return;
         }
@@ -150,7 +150,7 @@ public final class PounceClientHandler {
     /** 蓄力条：完全复用原版马跳跃条的贴图与位置（经验条位置） */
     public static void renderBar(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
-        if (!charging || client.options.hideGui || client.player == null) {
+        if (!charging || client.gui.hud.isHidden() || client.player == null) {
             return;
         }
         int x = (graphics.guiWidth() - BAR_WIDTH) / 2;

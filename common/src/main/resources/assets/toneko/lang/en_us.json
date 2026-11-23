@@ -236,7 +236,6 @@
   "entity.toneko.adventurer_neko": "Adventurer Neko",
   "entity.toneko.adventurer_neko.des": "A neko who loves adventure",
   "entity.toneko.crystal_neko": "Crystal_Neko",
-  "entity.toneko.crystal_neko.ded": "Crystal_Neko",
   "entity.toneko.fighting_neko": "Fighting Neko",
   "entity.toneko.fighting_neko.des": "A neko who can fight with enemy,although it is seems baka sometimes.",
   "entity.toneko.ghost_neko": "Ghost neko",
@@ -2156,5 +2155,17 @@
   "dialogue.toneko.mushroom_girl.admire.2": "With someone as brave as you here... my cap can stop trembling.",
   "screen.toneko.mushroom_girl.growth": "Level: %s · XP: %s / %s",
   "screen.toneko.mushroom_girl.growth_stats": "Health: %s / %s · Spore damage: %s",
-  "screen.toneko.mushroom_girl.growth_max": "Level: %s · Maximum level"
+  "screen.toneko.mushroom_girl.growth_max": "Level: %s · Maximum level",
+  "entity.toneko.crystal_neko.des": "Crystal_Neko",
+  "item.toneko.neko_paws": "Neko Paws",
+  "item.toneko.plot_scroll": "Plot Scroll",
+  "item.toneko.gene_editor": "Gene Editor",
+  "item.toneko.sheng_deng": "Provincial Stool",
+  "item.toneko.wild_catnip": "Wild Catnip",
+  "item.toneko.wild_coffee": "Wild Coffee Bush",
+  "curios.identifier.ears": "Neko Ears",
+  "curios.identifier.tail": "Neko Tail",
+  "curios.identifier.socks": "Socks",
+  "item.toneko.evil_neko_energy_burst.tip.flavor": "§4\"To a neko, this malice is far scarier than a mere hiss...\"",
+  "item.toneko.evil_neko_energy_burst.tip.combo_hint": "§7Consecutive uses build up a combo, escalating damage and effects"
 }

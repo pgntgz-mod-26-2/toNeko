@@ -42,7 +42,7 @@ public class GiftSelectionManager {
     /** 每客户端 tick 调用：超时 / 打开任何界面 / 玩家无效时取消 */
     public static void tick(Minecraft client) {
         if (!active) return;
-        if (client.player == null || client.level == null || client.screen != null
+        if (client.player == null || client.level == null || client.gui.screen() != null
                 || System.currentTimeMillis() >= expireAt) {
             cancel();
         }

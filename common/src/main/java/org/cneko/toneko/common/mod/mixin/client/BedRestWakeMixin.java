@@ -18,6 +18,6 @@ public abstract class BedRestWakeMixin {
 
     @Inject(method = "handleSetEntityData", at = @At("TAIL"))
     private void toneko$finishBedWake(ClientboundSetEntityDataPacket packet, CallbackInfo ci) {
-        if (level.getEntity(packet.id()) instanceof Player player) MushroomBedRest.tick(player);
+        if (level != null && level.getEntity(packet.id()) instanceof Player player) MushroomBedRest.tick(player);
     }
 }

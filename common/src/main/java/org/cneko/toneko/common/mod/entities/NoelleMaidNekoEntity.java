@@ -1355,12 +1355,12 @@ public class NoelleMaidNekoEntity extends NekoEntity {
     // ============================================================
     // NBT 持久化
     // ============================================================
-        @Override
+    @Override
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
         super.addAdditionalSaveData(out);
         CompoundTag data = new CompoundTag();
         this.writeExtraData(data);
-        org.cneko.toneko.common.mod.util.NbtBridge.store(data, out);
+        org.cneko.toneko.common.mod.util.NbtBridge.store("NoelleData", data, out);
     }
 
     private void writeExtraData(@NotNull CompoundTag compound) {        compound.putString("NoelleStage", getStage().name());
@@ -1378,10 +1378,12 @@ public class NoelleMaidNekoEntity extends NekoEntity {
         compound.putInt("NoelleGiftsInWithered", giftsReceivedInWithered);
     }
 
-        @Override
+    @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
         super.readAdditionalSaveData(in);
-        this.readExtraData(org.cneko.toneko.common.mod.util.NbtBridge.read(in));
+        CompoundTag data = org.cneko.toneko.common.mod.util.NbtBridge.read("NoelleData", in);
+        if (data.isEmpty()) data = org.cneko.toneko.common.mod.util.NbtBridge.read(in);
+        this.readExtraData(data);
     }
 
     private void readExtraData(@NotNull CompoundTag compound) {        if (compound.contains("NoelleStage")) {

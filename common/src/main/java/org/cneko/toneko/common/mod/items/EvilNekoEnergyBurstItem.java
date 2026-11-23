@@ -51,17 +51,8 @@ public class EvilNekoEnergyBurstItem extends NekoEnergyBurstItem {
         return "item.toneko.evil_neko_energy_burst";
     }
 
-        @Override
+    @Override
     public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull net.minecraft.world.item.component.TooltipDisplay display, @NotNull java.util.function.Consumer<Component> adder, @NotNull TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, display, adder, tooltipFlag);
-        // 兼容旧实现：先收集到 List，再逐条发送
-        java.util.List<Component> tooltips = new java.util.ArrayList<>();
-
-        tooltips.add(Component.translatable("item.toneko.evil_neko_energy_burst.tip"));
-        tooltips.add(Component.translatable("item.toneko.evil_neko_energy_burst.tip.damage", getDamage()));
-        tooltips.add(Component.translatable("item.toneko.evil_neko_energy_burst.tip.radius", getRadius()));
-        tooltips.add(Component.translatable("item.toneko.evil_neko_energy_burst.tip.energy_cost", getEnergyCost()));
-    
-        for (Component t : tooltips) adder.accept(t);
     }
 }

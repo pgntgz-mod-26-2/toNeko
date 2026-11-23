@@ -3,7 +3,6 @@ package org.cneko.toneko.neoforge.client;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -34,9 +33,7 @@ import org.cneko.toneko.neoforge.entities.ToNekoEntities;
 
 import static org.cneko.toneko.common.Bootstrap.MODID;
 
-@Environment(EnvType.CLIENT)
 @Mod(value = MODID, dist = Dist.CLIENT)
-@OnlyIn(Dist.CLIENT)
 public class ToNekoNeoForgeClient {
 
     public ToNekoNeoForgeClient(IEventBus bus, ModContainer container){
@@ -57,8 +54,17 @@ public class ToNekoNeoForgeClient {
         LegwearWetDripHandler.init();
         ToNekoKeyBindings.init();
         container.registerExtensionPoint(IConfigScreenFactory.class, (a,b)->new ConfigScreen());
+        bus.addListener(ToNekoNeoForgeClient::registerMenuScreens);
 
-        org.cneko.toneko.common.mod.client.ToNekoClient.init();
+        org.cneko.toneko.common.mod.client.ToNekoClient.init(false);
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){
+        event.register(org.cneko.toneko.common.mod.recipes.ToNekoMenuTypes.NEKO_AGGREGATOR,
+                org.cneko.toneko.common.mod.client.screens.NekoAggregatorScreen::new);
+        event.register(org.cneko.toneko.common.mod.recipes.ToNekoMenuTypes.LEGWEAR_WORKBENCH,
+                org.cneko.toneko.common.mod.client.screens.LegwearWorkbenchScreen::new);
     }
 
     @SubscribeEvent

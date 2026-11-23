@@ -103,7 +103,7 @@ public class HudRenderEvent {
      */
     private static void renderDismountHint(GuiGraphicsExtractor guiGraphics) {
         Minecraft client = Minecraft.getInstance();
-        if (client.options.hideGui) return;
+        if (client.gui.hud.isHidden()) return;
 
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();
@@ -121,7 +121,7 @@ public class HudRenderEvent {
     /** 趴下/躺下时右侧的起身提示（与下马提示同一位置，互斥不会同时出现） */
     private static void renderStandUpHint(GuiGraphicsExtractor guiGraphics) {
         Minecraft client = Minecraft.getInstance();
-        if (client.options.hideGui) return;
+        if (client.gui.hud.isHidden()) return;
 
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();
@@ -139,7 +139,7 @@ public class HudRenderEvent {
     /** 送礼选择模式：金色描边高亮当前选中的快捷栏槽 + 快捷栏上方提示 */
     private static void renderGiftSelection(GuiGraphicsExtractor guiGraphics) {
         Minecraft client = Minecraft.getInstance();
-        if (client.options.hideGui || client.player == null) return;
+        if (client.gui.hud.isHidden() || client.player == null) return;
 
         int width = guiGraphics.guiWidth();
         int height = guiGraphics.guiHeight();
@@ -159,7 +159,7 @@ public class HudRenderEvent {
     private static final Identifier CATNIP_ICON = Identifier.fromNamespaceAndPath(MODID,"textures/item/catnip.png");
     public static void renderNekoEnergyBar(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        if (client.options.hideGui) return;
+        if (client.gui.hud.isHidden()) return;
 
         Player player = client.player;
 
@@ -220,7 +220,7 @@ public class HudRenderEvent {
     /** 潜行模式指示器：屏幕右下角能量条上方显示状态文字 */
     private static void renderStealthIndicator(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
-        if (client.options.hideGui || client.player == null) return;
+        if (client.gui.hud.isHidden() || client.player == null) return;
 
         int width = context.guiWidth();
         int height = context.guiHeight();
@@ -241,7 +241,7 @@ public class HudRenderEvent {
 
     private static void renderFlySwordHUD(GuiGraphicsExtractor g, FlySwordEntity entity) {
         Minecraft client = Minecraft.getInstance();
-        if (client.options.hideGui) return;
+        if (client.gui.hud.isHidden()) return;
 
         int barW = 100, barH = 6, x = g.guiWidth() / 2 - barW / 2;
 

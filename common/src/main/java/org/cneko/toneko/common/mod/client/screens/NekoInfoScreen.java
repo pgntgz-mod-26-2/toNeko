@@ -38,7 +38,7 @@ public class NekoInfoScreen extends Screen {
     }
 
     public static void open() {
-        Minecraft.getInstance().setScreen(new NekoInfoScreen());
+        Minecraft.getInstance().gui.setScreen(new NekoInfoScreen());
     }
 
     @Override

@@ -88,7 +88,7 @@ public class QuirkScreen extends Screen{
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(lastScreen);
+        Minecraft.getInstance().gui.setScreen(lastScreen);
         // 向服务器发送quirk
         ClientPlayNetworking.getSender().sendPacket(new QuirkQueryPayload(quirks,allQuirks,true));
     }

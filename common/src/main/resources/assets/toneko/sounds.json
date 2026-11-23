@@ -10,12 +10,7 @@
   },
   "music.never_gonna_give_you_up": {
     "category": "record",
-    "sounds": [
-      {
-        "name": "toneko:music/never_gonna_give_you_up",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "item.bazooka.biu": {
     "category": "master",
@@ -43,9 +38,6 @@
   "item.bazooka.meow": {
     "category": "master",
     "sounds": [
-      {
-        "name": "toneko:item/bazooka/meow/meow0"
-      },
       {
         "name": "toneko:item/bazooka/meow/meow1"
       },

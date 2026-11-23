@@ -20,7 +20,9 @@ public final class HallucinationOverlay {
     public static void render(GuiGraphicsExtractor graphics) {
         if (!active()) return;
         var client = Minecraft.getInstance();
+        if (client.player == null) return;
         var effect = client.player.getEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(ToNekoEffects.HALLUCINATION));
+        if (effect == null) return;
         double time = client.player.tickCount + client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float fade = Math.min(1, effect.getDuration() / 40f);
         int width = graphics.guiWidth(), height = graphics.guiHeight();

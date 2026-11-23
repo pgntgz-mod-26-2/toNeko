@@ -8,15 +8,19 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 public class NekoAggregatorRecipe implements Recipe<NekoAggregatorInput> {
     public final NekoAggregatorRecipePattern pattern;
-    final ItemStack result;
+    final ItemStackTemplate result;
     public final double energy;
-    public NekoAggregatorRecipe(NekoAggregatorRecipePattern pattern,double energy,ItemStack result){
+    public NekoAggregatorRecipe(NekoAggregatorRecipePattern pattern, double energy, ItemStack result){
+        this(pattern, energy, ItemStackTemplate.fromStack(result));
+    }
+    public NekoAggregatorRecipe(NekoAggregatorRecipePattern pattern, double energy, ItemStackTemplate result){
         this.pattern = pattern;
         this.result = result;
         this.energy = energy;
@@ -28,7 +32,7 @@ public class NekoAggregatorRecipe implements Recipe<NekoAggregatorInput> {
 
     @Override
     public @NotNull ItemStack assemble(@NotNull NekoAggregatorInput input) {
-        return this.result.copy();
+        return this.result.create();
     }
 
     @Override
@@ -67,7 +71,7 @@ public class NekoAggregatorRecipe implements Recipe<NekoAggregatorInput> {
     private static final MapCodec<NekoAggregatorRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             NekoAggregatorRecipePattern.MAP_CODEC.forGetter(recipe -> recipe.pattern),
             Codec.DOUBLE.fieldOf("energy").forGetter(recipe -> recipe.energy),
-            ItemStack.MAP_CODEC.fieldOf("result").forGetter(recipe -> recipe.result)
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> recipe.result)
     ).apply(instance, NekoAggregatorRecipe::new));
 
     private static final StreamCodec<RegistryFriendlyByteBuf, NekoAggregatorRecipe> STREAM_CODEC =
@@ -78,14 +82,14 @@ public class NekoAggregatorRecipe implements Recipe<NekoAggregatorInput> {
 
     private static NekoAggregatorRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
         NekoAggregatorRecipePattern shapedRecipePattern = NekoAggregatorRecipePattern.STREAM_CODEC.decode(buffer);
-        ItemStack itemStack = ItemStack.STREAM_CODEC.decode(buffer);
+        ItemStackTemplate itemStack = ItemStackTemplate.STREAM_CODEC.decode(buffer);
         double energy = ByteBufCodecs.DOUBLE.decode(buffer);
         return new NekoAggregatorRecipe(shapedRecipePattern, energy, itemStack);
     }
 
     private static void toNetwork(RegistryFriendlyByteBuf buffer, NekoAggregatorRecipe recipe) {
         NekoAggregatorRecipePattern.STREAM_CODEC.encode(buffer, recipe.pattern);
-        ItemStack.STREAM_CODEC.encode(buffer, recipe.result);
+        ItemStackTemplate.STREAM_CODEC.encode(buffer, recipe.result);
         buffer.writeDouble(recipe.energy);
     }
 }

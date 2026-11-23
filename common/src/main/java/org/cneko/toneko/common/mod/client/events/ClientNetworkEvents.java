@@ -40,7 +40,7 @@ public class ClientNetworkEvents {
                 // 打开屏幕
                 context.client().execute(() -> {
                     // 打开设置屏幕
-                    context.client().setScreen(new QuirkScreen(context.client().screen,payload.getQuirks(),payload.getAllQuirks()));
+                    context.client().gui.setScreen(new QuirkScreen(context.client().gui.screen(),payload.getQuirks(),payload.getAllQuirks()));
                 });
             }
         });
@@ -52,7 +52,7 @@ public class ClientNetworkEvents {
                 NekoEntity neko = findNearbyNekoByUuid(UUID.fromString(uuid),NekoEntity.DEFAULT_FIND_RANGE);
                 if(neko != null) {
                     // 打开屏幕
-                    context.client().setScreen(new InteractionScreen(Component.empty(),neko,Minecraft.getInstance().screen, NekoScreenRegistry.get(neko.getType())));
+                    context.client().gui.setScreen(new InteractionScreen(Component.empty(),neko,Minecraft.getInstance().gui.screen(), NekoScreenRegistry.get(neko.getType())));
                 }
             }
         }));
@@ -90,7 +90,7 @@ public class ClientNetworkEvents {
         }));
 
         ClientPlayNetworking.registerGlobalReceiver(OpenPlotScreenPayload.ID,  (payload, context) -> context.client().execute(() -> {
-            context.client().setScreen(new PlotScrollScreen());
+            context.client().gui.setScreen(new PlotScrollScreen());
         }));
 
         ClientPlayNetworking.registerGlobalReceiver(OpenNekoInfoScreenPayload.ID, (payload, context) -> context.client().execute(() -> {
@@ -98,18 +98,18 @@ public class ClientNetworkEvents {
         }));
 
         ClientPlayNetworking.registerGlobalReceiver(ToNekoManagementDataPayload.ID, (payload, context) -> context.client().execute(() -> {
-            Screen currentScreen = Minecraft.getInstance().screen;
+            Screen currentScreen = Minecraft.getInstance().gui.screen();
             if (currentScreen instanceof ToNekoManagementScreen tms) {
                 tms.handleDataUpdate(payload.data());
             } else {
-                Minecraft.getInstance().setScreen(new ToNekoManagementScreen(payload.data(), currentScreen));
+                Minecraft.getInstance().gui.setScreen(new ToNekoManagementScreen(payload.data(), currentScreen));
             }
         }));
 
         ClientPlayNetworking.registerGlobalReceiver(GenomeDataPayload.ID, (payload, context) -> {
             context.client().execute(() -> {
                 // 打开 UI，把数据传进去
-                context.client().setScreen(new GeneticsScreen(payload.entityId(), payload.genomeNbt(), payload.canEdit()));
+                context.client().gui.setScreen(new GeneticsScreen(payload.entityId(), payload.genomeNbt(), payload.canEdit()));
             });
         });
 
@@ -171,7 +171,7 @@ public class ClientNetworkEvents {
                 if (ClientConfig.isBubbleMode()) {
                     NekoBubbleRenderer.show(payload.nekoUuid(), payload.text());
                 } else {
-                    mc.gui.getChat().addClientSystemMessage(ClientTextUtil.parseLegacyFormatting(payload.text()));
+                    mc.gui.hud.getChat().addClientSystemMessage(ClientTextUtil.parseLegacyFormatting(payload.text()));
                 }
             });
         });
@@ -180,7 +180,7 @@ public class ClientNetworkEvents {
     public static void setPose(EntityPosePayload payload, ClientPlayNetworking.Context context) {
         // 只处理发给本人的状态包（uuid="self"）：用于本地预测与服务端一致。
         // 其它实体的姿势完全由原版 DATA_POSE 同步，不再做客户端覆盖。
-        if (payload.uuid() == null || !"self".equalsIgnoreCase(payload.uuid())) {
+        if (payload.uuid() == null || !"self".equalsIgnoreCase(payload.uuid()) || context.player() == null) {
             return;
         }
         if (payload.status()) {
@@ -205,7 +205,9 @@ public class ClientNetworkEvents {
 
     public static @Nullable LivingEntity findNearbyEntityByUuid(UUID targetUuid,double range) {
         // 直接按 UUID 从客户端实体表中哈希查找，无需范围扫描（range 参数仅作兼容保留）
-        Level world = Minecraft.getInstance().player.level();
+        var player = Minecraft.getInstance().player;
+        if (player == null) return null;
+        Level world = player.level();
         if (world instanceof ClientLevel clientLevel
                 && ((ClientLevelAccessor) clientLevel).invokeGetEntities().get(targetUuid) instanceof LivingEntity le) {
             return le; // 找到了目标实体
