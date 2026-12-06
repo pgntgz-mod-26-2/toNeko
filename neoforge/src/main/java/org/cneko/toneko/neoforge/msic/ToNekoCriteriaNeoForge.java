@@ -4,7 +4,6 @@ import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.cneko.toneko.common.mod.advencements.*;
 
-import static org.cneko.toneko.common.Bootstrap.MODID;
 import static org.cneko.toneko.common.mod.advencements.ToNekoCriteria.*;
 import static org.cneko.toneko.neoforge.ToNekoNeoForge.CRITERION_TRIGGERS;
 

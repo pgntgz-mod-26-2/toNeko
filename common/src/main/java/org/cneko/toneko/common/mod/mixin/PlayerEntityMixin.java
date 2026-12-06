@@ -1,6 +1,7 @@
 package org.cneko.toneko.common.mod.mixin;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -25,11 +26,9 @@ import org.cneko.toneko.common.mod.abilities.PounceHandler;
 import org.cneko.toneko.common.mod.api.EntityPoseManager;
 import org.cneko.toneko.common.mod.api.ExplorationLevelFactor;
 import org.cneko.toneko.common.mod.api.NekoLevelRegistry;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import org.cneko.toneko.common.mod.api.PoseStateSync;
 import org.cneko.toneko.common.mod.api.BedRestingPlayer;
 import org.cneko.toneko.common.mod.api.MushroomBedRest;
-import org.cneko.toneko.common.mod.api.ToNekoAttachments;
 import net.minecraft.core.BlockPos;
 import org.cneko.toneko.common.mod.entities.INeko;
 import org.cneko.toneko.common.mod.entities.NekoEntity;
@@ -55,15 +54,11 @@ public abstract class PlayerEntityMixin implements INeko, Leashable, SlowTickabl
     @Unique private MushroomBedRest.WakeSnapshot toneko$wakeSnapshot;
 
     @Override public Optional<BlockPos> toneko$getRestingBed() {
-        return ((AttachmentTarget) (Object) this).getAttachedOrElse(ToNekoAttachments.RESTING_BED, Optional.empty());
+        return Optional.ofNullable(((AttachmentTarget) this).getAttached(RESTING_BED));
     }
 
     @Override public void toneko$setRestingBed(Optional<BlockPos> bed) {
-        Optional<BlockPos> next = bed == null ? Optional.empty() : bed;
-        AttachmentTarget target = (AttachmentTarget) (Object) this;
-        if (!next.equals(target.getAttachedOrElse(ToNekoAttachments.RESTING_BED, Optional.empty()))) {
-            target.setAttached(ToNekoAttachments.RESTING_BED, next);
-        }
+        ((AttachmentTarget) this).setAttached(RESTING_BED, bed.orElse(null));
     }
 
     @Inject(method = "stopSleepInBed", at = @At("HEAD"))

@@ -1,6 +1,7 @@
 package org.cneko.toneko.fabric.items;
 
 import org.cneko.toneko.common.mod.util.NekoIds;
+import org.cneko.toneko.common.mod.blocks.TeaTableBlock;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -95,12 +96,16 @@ public class ToNekoItems {
         NEKO_ENERGY_BATTERY_LARGE = new NekoEnergyBatteryItem(NekoEnergyBatteryItem.ID_LARGE, 10000, 100, 50);
         SHENG_DENG_ITEM = new ShengDengItem(ToNekoBlocks.SHENG_DENG, NekoIds.itemProps(ShengDengItem.ID));
         LEGWEAR_WORKBENCH_ITEM = new BlockItem(ToNekoBlocks.LEGWEAR_WORKBENCH, NekoIds.itemProps("legwear_workbench"));
+        TEA_TABLE_ITEM = new TeaTableItem(ToNekoBlocks.TEA_TABLE, NekoIds.itemProps(TeaTableBlock.ID));
         CLOTHESLINE_ITEM = new BlockItem(ToNekoBlocks.CLOTHESLINE, NekoIds.itemProps("clothesline"));
         SPOILED_WATER_BUCKET = new SpoiledWaterBucketItem();
         SPOILED_WATER_BOTTLE = new SpoiledWaterBottleItem();
         SPOILED_WATER_SPLASH = new SpoiledWaterThrowableItem(SpoiledWaterThrowableItem.SPLASH_ID, false);
         SPOILED_WATER_LINGERING = new SpoiledWaterThrowableItem(SpoiledWaterThrowableItem.LINGERING_ID, true);
         SCENT_PERFUME = new ScentPerfumeItem();
+        CATNIP_WATER = new CatnipWaterItem();
+        CATNIP_SPLASH = new CatnipSplashItem();
+        CATNIP_LINGERING = new CatnipLingeringItem();
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(NekoPotionItem.ID), NEKO_POTION);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(NekoCollectorItem.ID), NEKO_COLLECTOR);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(FurryBoheItem.ID), FURRY_BOHE);
@@ -145,12 +150,17 @@ public class ToNekoItems {
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(NekoEnergyBatteryItem.ID_LARGE), NEKO_ENERGY_BATTERY_LARGE);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc("sheng_deng"), SHENG_DENG_ITEM);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc("legwear_workbench"), LEGWEAR_WORKBENCH_ITEM);
+        Registry.register(BuiltInRegistries.ITEM, toNekoLoc(TeaTableBlock.ID), TEA_TABLE_ITEM);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc("clothesline"), CLOTHESLINE_ITEM);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(SpoiledWaterBucketItem.ID), SPOILED_WATER_BUCKET);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(SpoiledWaterBottleItem.ID), SPOILED_WATER_BOTTLE);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(SpoiledWaterThrowableItem.SPLASH_ID), SPOILED_WATER_SPLASH);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(SpoiledWaterThrowableItem.LINGERING_ID), SPOILED_WATER_LINGERING);
         Registry.register(BuiltInRegistries.ITEM, toNekoLoc(ScentPerfumeItem.ID), SCENT_PERFUME);
+        Registry.register(BuiltInRegistries.ITEM, toNekoLoc(CatnipWaterItem.ID), CATNIP_WATER);
+        Registry.register(BuiltInRegistries.ITEM, toNekoLoc(CatnipSplashItem.ID), CATNIP_SPLASH);
+        Registry.register(BuiltInRegistries.ITEM, toNekoLoc(CatnipLingeringItem.ID), CATNIP_LINGERING);
+        CatnipBrewing.registerDispenserBehaviors();
 
         // 26.x 迁移说明：Trinkets 尚无 26.x 版本，暂直接注册原版盔甲/丝袜物品
         NEKO_EARS = new NekoArmor.NekoEarsItem(ToNekoArmorMaterials.NEKO);
@@ -231,11 +241,15 @@ public class ToNekoItems {
             content.accept(SHENG_DENG_ITEM);
             content.accept(LEGWEAR_WORKBENCH_ITEM);
             content.accept(CLOTHESLINE_ITEM);
+            content.accept(TEA_TABLE_ITEM);
             content.accept(SPOILED_WATER_BUCKET);
             content.accept(SPOILED_WATER_BOTTLE);
             content.accept(SPOILED_WATER_SPLASH);
             content.accept(SPOILED_WATER_LINGERING);
             content.accept(SCENT_PERFUME);
+            content.accept(CATNIP_WATER);
+            content.accept(CATNIP_SPLASH);
+            content.accept(CATNIP_LINGERING);
             // 猫猫手册（Patchouli 指南书）
             ItemStack guideBook = GuideBookItem.createGuideBookStack();
             if (!guideBook.isEmpty()) {

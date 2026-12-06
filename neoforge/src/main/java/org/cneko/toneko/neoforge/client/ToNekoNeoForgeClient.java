@@ -8,6 +8,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -28,6 +29,9 @@ import org.cneko.toneko.common.mod.client.renderers.MushroomGirlRenderer;
 import org.cneko.toneko.common.mod.client.renderers.SeatRenderer;
 import org.cneko.toneko.common.mod.client.renderers.SpoiledWaterProjectileRenderer;
 import org.cneko.toneko.common.mod.client.screens.ConfigScreen;
+import org.cneko.toneko.common.mod.client.screens.LegwearWorkbenchScreen;
+import org.cneko.toneko.common.mod.client.screens.NekoAggregatorScreen;
+import org.cneko.toneko.common.mod.recipes.ToNekoMenuTypes;
 import org.cneko.toneko.neoforge.client.model.ShengDengModelHook;
 import org.cneko.toneko.neoforge.entities.ToNekoEntities;
 
@@ -56,7 +60,7 @@ public class ToNekoNeoForgeClient {
         container.registerExtensionPoint(IConfigScreenFactory.class, (a,b)->new ConfigScreen());
         bus.addListener(ToNekoNeoForgeClient::registerMenuScreens);
 
-        org.cneko.toneko.common.mod.client.ToNekoClient.init(false);
+        org.cneko.toneko.common.mod.client.ToNekoClient.init();
     }
 
     @SubscribeEvent

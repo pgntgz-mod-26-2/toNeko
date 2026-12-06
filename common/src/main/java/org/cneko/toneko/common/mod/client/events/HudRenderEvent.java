@@ -32,6 +32,8 @@ public class HudRenderEvent {
             Player player = Minecraft.getInstance().player;
             if (player == null) return;
             HallucinationOverlay.render(guiGraphics);
+            // 兴奋 II：四周猫薄荷渐晕 + 飘落的猫薄荷叶
+            CatnipAuraOverlay.render(guiGraphics);
             renderNekoEnergyBar(guiGraphics);
             // 扑跃蓄力条（复用原版马跳跃条，盖在经验条位置）
             PounceClientHandler.renderBar(guiGraphics);
@@ -209,10 +211,10 @@ public class HudRenderEvent {
         }
 
         // 绘制猫薄荷图标（在能量条左侧）
-        context.blit(CATNIP_ICON,
+        context.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, CATNIP_ICON,
                 x - iconSize - 2,  // 放在能量条左边，间隔2像素
                 y - (iconSize - barHeight) / 2,
-                0, 0,
+                0.0F, 0.0F,
                 iconSize, iconSize,
                 iconSize, iconSize);
     }
@@ -268,6 +270,6 @@ public class HudRenderEvent {
             g.fill(x, spdY, x + (int)(barW * spd), spdY + barH, c);
         }
         g.centeredText(client.font, String.format("§f%.1f m/s", speed),
-                g.guiWidth() / 2, spdY + barH + 2, 0xFFFFFF);
+                g.guiWidth() / 2, spdY + barH + 2, 0xFFFFFFFF);
     }
 }

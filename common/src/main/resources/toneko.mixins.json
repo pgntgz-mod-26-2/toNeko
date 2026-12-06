@@ -15,7 +15,10 @@
     "client.SoundEngineMixin"
   ],
   "mixins": [
+    "AreaEffectCloudMixin",
     "BlockPlaceMixin",
+    "BrewingStandBlockEntityMixin",
+    "BrewingStandPotionSlotMixin",
     "CatEntityMixin",
     "CauldronDispatcherAccessor",
     "CreeperMixin",
@@ -25,8 +28,10 @@
     "LivingEntityMixin",
     "MushroomPlayerRidingMixin",
     "PlayerEntityMixin",
+    "PotionBrewingMixin",
     "ServerLevelMixin",
     "ServerPlayerEntityMixin",
+    "ThrownSplashPotionMixin",
     "ZombieMushroomTargetMixin"
   ],
   "injectors": {

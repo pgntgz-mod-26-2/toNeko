@@ -1,6 +1,7 @@
 package org.cneko.toneko.neoforge.items;
 
 import org.cneko.toneko.common.mod.util.NekoIds;
+import org.cneko.toneko.common.mod.blocks.TeaTableBlock;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.network.chat.Component;
@@ -25,7 +26,6 @@ import org.cneko.toneko.neoforge.ToNekoNeoForge;
 import org.cneko.toneko.neoforge.entities.ToNekoEntities;
 import org.cneko.toneko.neoforge.msic.ToNekoCriteriaNeoForge;
 import org.cneko.toneko.neoforge.msic.ToNekoEffectNeoForge;
-import org.cneko.toneko.neoforge.msic.ToNekoMenuTypesNeo;
 import org.cneko.toneko.neoforge.msic.ToNekoRecipesNeo;
 
 import java.util.List;
@@ -93,11 +93,15 @@ public class ToNekoItems {
     public static DeferredHolder<Item,BlockItem> SHENG_DENG_ITEM_HOLDER;
     public static DeferredHolder<Item,BlockItem> LEGWEAR_WORKBENCH_ITEM_HOLDER;
     public static DeferredHolder<Item,BlockItem> CLOTHESLINE_ITEM_HOLDER;
+    public static DeferredHolder<Item, BlockItem> TEA_TABLE_ITEM_HOLDER;
     public static DeferredHolder<Item,SpoiledWaterBucketItem> SPOILED_WATER_BUCKET_HOLDER;
     public static DeferredHolder<Item,SpoiledWaterBottleItem> SPOILED_WATER_BOTTLE_HOLDER;
     public static DeferredHolder<Item,SpoiledWaterThrowableItem> SPOILED_WATER_SPLASH_HOLDER;
     public static DeferredHolder<Item,SpoiledWaterThrowableItem> SPOILED_WATER_LINGERING_HOLDER;
     public static DeferredHolder<Item,ScentPerfumeItem> SCENT_PERFUME_HOLDER;
+    public static DeferredHolder<Item,CatnipWaterItem> CATNIP_WATER_HOLDER;
+    public static DeferredHolder<Item,CatnipSplashItem> CATNIP_SPLASH_HOLDER;
+    public static DeferredHolder<Item,CatnipLingeringItem> CATNIP_LINGERING_HOLDER;
 
     public static void init() {
         registerWithOutConfig();
@@ -211,6 +215,8 @@ public class ToNekoItems {
 
         LEGWEAR_WORKBENCH_ITEM_HOLDER = ITEMS.register("legwear_workbench", () -> new BlockItem(ToNekoBlocks.LEGWEAR_WORKBENCH_HOLDER.get(), NekoIds.itemProps("legwear_workbench")));
 
+        TEA_TABLE_ITEM_HOLDER = ITEMS.register(TeaTableBlock.ID,
+                () -> new TeaTableItem(ToNekoBlocks.TEA_TABLE_HOLDER.get(), NekoIds.itemProps(TeaTableBlock.ID)));
         CLOTHESLINE_ITEM_HOLDER = ITEMS.register("clothesline", () -> new BlockItem(ToNekoBlocks.CLOTHESLINE_HOLDER.get(), NekoIds.itemProps("clothesline")));
 
         SPOILED_WATER_BUCKET_HOLDER = ITEMS.register(SpoiledWaterBucketItem.ID, SpoiledWaterBucketItem::new);
@@ -218,6 +224,9 @@ public class ToNekoItems {
         SPOILED_WATER_SPLASH_HOLDER = ITEMS.register(SpoiledWaterThrowableItem.SPLASH_ID, () -> new SpoiledWaterThrowableItem(SpoiledWaterThrowableItem.SPLASH_ID, false));
         SPOILED_WATER_LINGERING_HOLDER = ITEMS.register(SpoiledWaterThrowableItem.LINGERING_ID, () -> new SpoiledWaterThrowableItem(SpoiledWaterThrowableItem.LINGERING_ID, true));
         SCENT_PERFUME_HOLDER = ITEMS.register(ScentPerfumeItem.ID, ScentPerfumeItem::new);
+        CATNIP_WATER_HOLDER = ITEMS.register(CatnipWaterItem.ID, CatnipWaterItem::new);
+        CATNIP_SPLASH_HOLDER = ITEMS.register(CatnipSplashItem.ID, CatnipSplashItem::new);
+        CATNIP_LINGERING_HOLDER = ITEMS.register(CatnipLingeringItem.ID, CatnipLingeringItem::new);
 
         // 注册物品组
         TONEKO_ITEM_GROUP_HOLDER = ToNekoNeoForge.CREATIVE_MODE_TABS.register("toneko_group", ()-> CreativeModeTab.builder()
@@ -279,11 +288,15 @@ public class ToNekoItems {
                     event.accept(SHENG_DENG_ITEM_HOLDER.get());
                     event.accept(LEGWEAR_WORKBENCH_ITEM_HOLDER.get());
                     event.accept(CLOTHESLINE_ITEM_HOLDER.get());
+                    event.accept(TEA_TABLE_ITEM_HOLDER.get());
                     event.accept(SPOILED_WATER_BUCKET_HOLDER.get());
                     event.accept(SPOILED_WATER_BOTTLE_HOLDER.get());
                     event.accept(SPOILED_WATER_SPLASH_HOLDER.get());
                     event.accept(SPOILED_WATER_LINGERING_HOLDER.get());
                     event.accept(SCENT_PERFUME_HOLDER.get());
+                    event.accept(CATNIP_WATER_HOLDER.get());
+                    event.accept(CATNIP_SPLASH_HOLDER.get());
+                    event.accept(CATNIP_LINGERING_HOLDER.get());
                     // 猫猫手册（Patchouli 指南书）
                     ItemStack guideBook = GuideBookItem.createGuideBookStack();
                     if (!guideBook.isEmpty()) {
@@ -364,11 +377,15 @@ public class ToNekoItems {
             event.accept(SHENG_DENG_ITEM_HOLDER.get());
             event.accept(LEGWEAR_WORKBENCH_ITEM_HOLDER.get());
             event.accept(CLOTHESLINE_ITEM_HOLDER.get());
+            event.accept(TEA_TABLE_ITEM_HOLDER.get());
             event.accept(SPOILED_WATER_BUCKET_HOLDER.get());
             event.accept(SPOILED_WATER_BOTTLE_HOLDER.get());
             event.accept(SPOILED_WATER_SPLASH_HOLDER.get());
             event.accept(SPOILED_WATER_LINGERING_HOLDER.get());
             event.accept(SCENT_PERFUME_HOLDER.get());
+            event.accept(CATNIP_WATER_HOLDER.get());
+            event.accept(CATNIP_SPLASH_HOLDER.get());
+            event.accept(CATNIP_LINGERING_HOLDER.get());
             // 猫猫手册（Patchouli 指南书）
             ItemStack guideBook = GuideBookItem.createGuideBookStack();
             if (!guideBook.isEmpty()) {
@@ -382,11 +399,16 @@ public class ToNekoItems {
         SHENG_DENG_ITEM = SHENG_DENG_ITEM_HOLDER.get();
         LEGWEAR_WORKBENCH_ITEM = LEGWEAR_WORKBENCH_ITEM_HOLDER.get();
         CLOTHESLINE_ITEM = CLOTHESLINE_ITEM_HOLDER.get();
+        TEA_TABLE_ITEM = TEA_TABLE_ITEM_HOLDER.get();
         SPOILED_WATER_BUCKET = SPOILED_WATER_BUCKET_HOLDER.get();
         SPOILED_WATER_BOTTLE = SPOILED_WATER_BOTTLE_HOLDER.get();
         SPOILED_WATER_SPLASH = SPOILED_WATER_SPLASH_HOLDER.get();
         SPOILED_WATER_LINGERING = SPOILED_WATER_LINGERING_HOLDER.get();
         SCENT_PERFUME = SCENT_PERFUME_HOLDER.get();
+        CATNIP_WATER = CATNIP_WATER_HOLDER.get();
+        CATNIP_SPLASH = CATNIP_SPLASH_HOLDER.get();
+        CATNIP_LINGERING = CATNIP_LINGERING_HOLDER.get();
+        CatnipBrewing.registerDispenserBehaviors();
         CATNIP = CATNIP_HOLDER.get();
         INFINITE_CATNIP = INFINITE_CATNIP_HOLDER.get();
         WILD_CATNIP = WILD_CATNIP_HOLDER.get();
@@ -440,7 +462,6 @@ public class ToNekoItems {
         ToNekoBlocks.reg();
         ToNekoEntities.reg();
         ToNekoCriteriaNeoForge.reg();
-        ToNekoMenuTypesNeo.reg();
         ToNekoRecipesNeo.reg();
     }
 }

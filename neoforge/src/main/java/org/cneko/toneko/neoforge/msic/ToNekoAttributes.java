@@ -37,6 +37,7 @@ public class ToNekoAttributes {
         event.put(ToNekoEntities.GHOST_NEKO_HOLDER.get(), GhostNekoEntity.createGhostNekoAttributes().build());
         event.put(ToNekoEntities.FIGHTING_NEKO_HOLDER.get(), FightingNekoEntity.createFightingNekoAttributes().build());
         event.put(ToNekoEntities.MOUFLET_NEKO_BOSS_HOLDER.get(), MoufletNekoBoss.createMoufletNekoAttributes().build());
+        event.put(ToNekoEntities.RAVENN_HOLDER.get(), RavennEntity.createRavennAttributes().build());
         event.put(ToNekoEntities.NOELLE_MAID_NEKO_HOLDER.get(), NoelleMaidNekoEntity.createNoelleAttributes().build());
         event.put(ToNekoEntities.RAVENN_HOLDER.get(), RavennEntity.createRavennAttributes().build());
     }
