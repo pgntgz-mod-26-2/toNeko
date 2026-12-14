@@ -2192,5 +2192,6 @@
   "block.toneko.tea_table.choose_partner": "选一位想碰爪的客人，空手右键对方。",
   "block.toneko.tea_table.too_far": "这位客人离你太远了。",
   "block.toneko.tea_table.live_party": "茶会进行中 · 已到场 %1$s 位 · %2$s",
-  "block.toneko.tea_table.party_record": "最近一次茶会 · 第 %1$s 天 · 到场名单：%2$s"
+  "block.toneko.tea_table.party_record": "最近一次茶会 · 第 %1$s 天 · 到场名单：%2$s",
+  "item.toneko.tea_table": "猫猫茶桌"
 }

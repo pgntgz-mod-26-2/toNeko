@@ -1,4 +1,7 @@
 {
   "order": 190,
-  "validators": ["curios:tag"]
+  "icon": "toneko:container/slot/socks",
+  "validators": [
+    "curios:tag"
+  ]
 }
